@@ -1602,6 +1602,8 @@ Required Characters:
 | Document | Description |
 |----------|-------------|
 | [MESSAGING_ARCHITECTURE.md](./MESSAGING_ARCHITECTURE.md) | Detailed messaging system architecture (Phoenix + NATS), file management system, chunked uploads, group chat implementation, database schemas, API specifications, and deployment guide |
+| [RBAC_PERMISSIONS.md](./RBAC_PERMISSIONS.md) | Role-Based Access Control (RBAC) documentation with complete permission matrix for Owner, Admin, Manager, and Member roles across all platform entities |
+| [GCP_CLOUD_SQL_SETUP.md](./GCP_CLOUD_SQL_SETUP.md) | Complete tutorial for setting up Google Cloud SQL, including service accounts, IAM permissions, network configuration, security best practices, and application integration |
 
 ---
 
