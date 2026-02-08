@@ -1,0 +1,92 @@
+// ============================================================
+// RadioDesignz - Prisma Schema
+// ============================================================
+// Database: Google Cloud SQL (PostgreSQL 15)
+// ORM: Prisma 6.x
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── Enums ───────────────────────────────────────────────────
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+  PREFER_NOT_TO_SAY
+
+  @@map("gender")
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+
+  @@map("user_status")
+}
+
+// ── User ────────────────────────────────────────────────────
+
+model User {
+  id             String     @id @default(uuid()) @db.Uuid
+  email          String     @unique
+  passwordHash   String     @map("password_hash")
+  firstName      String     @map("first_name")
+  lastName       String     @map("last_name")
+  phoneNumber    String?    @map("phone_number")
+  profilePicture String?    @map("profile_picture")
+  coverPicture   String?    @map("cover_picture")
+  bio            String?
+  gender         Gender?
+  dateOfBirth    DateTime?  @map("date_of_birth") @db.Date
+
+  // Address (optional, filled during profile setup)
+  addressLine1 String? @map("address_line_1")
+  addressLine2 String? @map("address_line_2")
+  city         String?
+  state        String?
+  country      String?
+  postalCode   String? @map("postal_code")
+
+  // Auth metadata
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  lastLoginAt     DateTime? @map("last_login_at")
+  isEmailVerified Boolean   @default(false) @map("is_email_verified")
+  isPhoneVerified Boolean   @default(false) @map("is_phone_verified")
+  status          UserStatus @default(ACTIVE)
+
+  // Google OAuth (optional, populated if user signs up via Google)
+  googleId String? @unique @map("google_id")
+
+  // Relations
+  refreshTokens RefreshToken[]
+
+  @@index([email])
+  @@index([googleId])
+  @@map("users")
+}
+
+// ── Refresh Token ───────────────────────────────────────────
+
+model RefreshToken {
+  id        String   @id @default(uuid()) @db.Uuid
+  token     String   @unique
+  userId    String   @map("user_id") @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  revoked   Boolean  @default(false)
+
+  @@index([userId])
+  @@index([token])
+  @@map("refresh_tokens")
+}

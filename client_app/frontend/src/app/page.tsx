@@ -1,12 +1,15 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import ScrollReveal from '@/components/ScrollReveal';
 import StaggerReveal from '@/components/StaggerReveal';
 import FloatingAnimation from '@/components/FloatingAnimation';
+import LoginModal from '@/components/LoginModal';
 
 export default function Home() {
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const features = [
     {
       title: 'AI-Optimized Savings – No Effort Required',
@@ -216,7 +219,10 @@ export default function Home() {
                 Pricing
               </Link>
             </div>
-            <button className="px-6 py-2 bg-[#A9ED42] text-gray-900 rounded-full font-medium hover:bg-[#95D638] transition-colors">
+            <button
+              onClick={() => setIsLoginModalOpen(true)}
+              className="px-6 py-2 bg-[#A9ED42] text-gray-900 rounded-full font-medium hover:bg-[#95D638] transition-colors"
+            >
               Get Started
             </button>
           </div>
@@ -395,7 +401,10 @@ export default function Home() {
               <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
                 Save more on every purchase with AI-powered optimization that ensures you get the best possible value for your business, automatically.
               </p>
-              <button className="px-8 py-4 bg-[#A9ED42] text-gray-900 rounded-full font-semibold hover:bg-[#95D638] transition-colors">
+              <button
+                onClick={() => setIsLoginModalOpen(true)}
+                className="px-8 py-4 bg-[#A9ED42] text-gray-900 rounded-full font-semibold hover:bg-[#95D638] transition-colors"
+              >
                 Get Started
               </button>
             </div>
@@ -474,6 +483,7 @@ export default function Home() {
                   ))}
                 </ul>
                 <button
+                  onClick={() => setIsLoginModalOpen(true)}
                   className={`w-full py-3 rounded-full font-semibold transition-colors ${
                     plan.popular
                       ? 'bg-[#A9ED42] text-gray-900 hover:bg-[#95D638]'
@@ -594,12 +604,21 @@ export default function Home() {
             <p className="text-xl text-gray-800 mb-8">
               Experience the power of automated savings and optimized spending. Get started now to boost your business efficiency and maximize returns.
             </p>
-            <button className="px-8 py-4 bg-gray-900 text-white rounded-full font-semibold hover:bg-gray-800 transition-colors">
+            <button
+              onClick={() => setIsLoginModalOpen(true)}
+              className="px-8 py-4 bg-gray-900 text-white rounded-full font-semibold hover:bg-gray-800 transition-colors"
+            >
               Get Started
             </button>
           </ScrollReveal>
         </div>
       </section>
+
+      {/* Login Modal */}
+      <LoginModal
+        isOpen={isLoginModalOpen}
+        onClose={() => setIsLoginModalOpen(false)}
+      />
 
       {/* Footer */}
       <footer className="py-12 px-6 bg-gray-900 text-white">
